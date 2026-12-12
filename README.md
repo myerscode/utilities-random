@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="art/utilities-random-banner-dark.png">
+  <img alt="utilities-random" src="art/utilities-random-banner-light.png">
+</picture>
+
 # Random Utilities
 
 > A fluent PHP utility class to help create random values.
