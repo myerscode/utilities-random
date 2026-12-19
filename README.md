@@ -3,10 +3,6 @@
   <img alt="utilities-random" src="art/utilities-random-banner-light.png">
 </picture>
 
-# Random Utilities
-
-> A fluent PHP utility class to help create random values.
-
 > ⚠ Characters are sampled with PHP's `random_bytes()` (the OS CSPRNG) using rejection sampling, so selection from the pool is unbiased. Duplicate pool entries and output constraints change the distribution (see [Usage](docs/usage.md#randomness)). The package has not been independently audited; assess it against your own security requirements before using it for passwords or tokens.
 
 [![Latest Stable Version](https://poser.pugx.org/myerscode/utilities-random/v/stable)](https://packagist.org/packages/myerscode/utilities-random)
