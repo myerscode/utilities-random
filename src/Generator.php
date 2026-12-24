@@ -277,7 +277,7 @@ class Generator
 
         $units = array_values(array_filter(
             $this->driver->units(),
-            fn (string $unit): bool => array_all($this->poolConstraints, fn ($c) => $c->filter($unit) === $unit),
+            fn (string $unit): bool => array_all($this->poolConstraints, fn (\Myerscode\Utilities\Random\Constraints\PoolConstraint $c): bool => $c->filter($unit) === $unit),
         ));
 
         $this->applyUnits($units);
@@ -285,7 +285,7 @@ class Generator
 
     private function passesOutputConstraints(string $value): bool
     {
-        return array_all($this->outputConstraints, fn ($constraint) => $constraint->passes($value));
+        return array_all($this->outputConstraints, fn (\Myerscode\Utilities\Random\Constraints\OutputConstraint $constraint): bool => $constraint->passes($value));
     }
 
     /**
