@@ -158,7 +158,7 @@ class Utility
         $space = $this->permutations();
         $remaining = max(1, $space - count($this->generated));
         // 20 x the expected attempts to hit a free value: a miss on a free slot is about e^-20.
-        $attempts = is_finite($space) ? (int) min(self::MAX_UNIQUE_ATTEMPTS, max(20, ceil(20 * $space / $remaining))) : 20;
+        $attempts = is_finite($space) ? (int) clamp(ceil(20 * $space / $remaining), 20, self::MAX_UNIQUE_ATTEMPTS) : 20;
 
         for ($i = 0; $i < $attempts; $i++) {
             $random = $this->make();
